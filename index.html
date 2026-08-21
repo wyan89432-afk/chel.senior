@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Senior Odd and Even digit sequence calculator" />
+  <title>Senior Digit Lab</title>
+  <style>
+    :root{--ink:#edf4ff;--muted:#9aacc5;--panel:#111d31;--panel2:#172640;--line:#2a3a55;--accent:#67e8f9;--accent2:#818cf8;--bg:#08111f;--good:#86efac}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 15% 0%,#173357 0,#08111f 42%,#060b14 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .shell{max-width:1180px;margin:auto;padding:32px 18px 64px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:28px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,64px);line-height:.98;margin:10px 0 12px;letter-spacing:-.05em}.hero p{max-width:650px;color:var(--muted);font-size:16px;line-height:1.6;margin:0}.badge{border:1px solid #315175;background:#10223b;color:#bce8ff;border-radius:999px;padding:9px 13px;font-size:12px;white-space:nowrap}
+    .panel{background:linear-gradient(145deg,rgba(23,38,64,.96),rgba(13,25,43,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #0005;padding:22px;margin-bottom:22px}.panel-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:16px}.panel h2{font-size:19px;margin:0}.hint{color:var(--muted);font-size:13px}.input{width:100%;min-height:150px;resize:vertical;border:1px solid #395271;border-radius:14px;background:#081323;color:var(--ink);padding:16px;font:500 16px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;outline:none}.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #67e8f922}.actions{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.button{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(135deg,var(--accent),#60a5fa);color:#041321;font-weight:800;cursor:pointer;transition:transform .16s ease,filter .16s ease}.button:hover{filter:brightness(1.08)}.button:active{transform:scale(.97)}.secondary{background:#203554;color:var(--ink)}.status{color:var(--good);font-size:13px}.error{color:#fca5a5;font-size:13px}
+    .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:#0b1729;border:1px solid #263a58;border-radius:14px;padding:14px}.stat b{display:block;font-size:26px;letter-spacing:-.04em}.stat span{color:var(--muted);font-size:12px}
+    .tables{display:grid;grid-template-columns:1fr 1fr;gap:22px}.table-panel{min-width:0}.table-panel h2{display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.result-table{border-collapse:collapse;width:100%;min-width:520px;font-size:13px}.result-table th{background:#0b1729;color:#9fb4cf;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:12px}.result-table td{padding:11px 12px;border-top:1px solid #22334e;vertical-align:middle}.result-table tr:first-child td{border-top:0}.row-no{color:#8ba0bb;width:58px}.number{font:800 17px ui-monospace,monospace;letter-spacing:.16em}.digits{display:flex;gap:4px}.digit{display:grid;place-items:center;width:24px;height:28px;border-radius:6px;color:#d9e8ff}.digit.selected{outline:2px solid var(--group);background:color-mix(in srgb,var(--group) 22%,transparent);color:#fff;box-shadow:0 0 12px color-mix(in srgb,var(--group) 32%,transparent)}.path{font:700 13px ui-monospace,monospace;color:var(--group);white-space:nowrap}.sum{font:900 18px ui-monospace,monospace;color:var(--group)}.group-label{font-size:11px;color:#b6c7dc}.empty{padding:38px 18px;text-align:center;color:var(--muted);line-height:1.6}.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.legend span{font-size:11px;color:#c4d3e8;padding:6px 9px;border:1px solid #2b405f;border-radius:999px}.footer{color:#7186a1;text-align:center;font-size:12px;margin-top:30px}
+    @media(max-width:840px){.hero{display:block}.badge{display:inline-block;margin-top:16px}.tables{grid-template-columns:1fr}.summary{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero"><div><div class="eyebrow">Wai Yan · Senior calculator</div><h1>Senior Digit Lab</h1><p>Paste three-digit numbers from Excel and instantly reveal the matching Odd and Even Senior sequences. Each group follows the 3-row path and keeps only its unit-digit sum.</p></div><div class="badge">client-side · paste friendly</div></section>
+    <section class="panel">
+      <div class="panel-head"><div><h2>Input numbers</h2><div class="hint">One number per row · Excel tabs, newlines, commas, or spaces are accepted</div></div><button class="button secondary" id="sampleBtn">Load example</button></div>
+      <textarea id="numbersInput" class="input" spellcheck="false" placeholder="227, 388, 309, …"></textarea>
+      <div class="actions"><button class="button" id="calculateBtn">Calculate Senior tables</button><span id="status" class="status">Ready for Excel paste.</span></div>
+      <div class="summary"><div class="stat"><b id="countStat">0</b><span>valid rows</span></div><div class="stat"><b id="oddStat">0</b><span>Odd matches</span></div><div class="stat"><b id="evenStat">0</b><span>Even matches</span></div></div>
+    </section>
+    <section class="tables">
+      <section class="panel table-panel"><div class="panel-head"><h2><i class="dot"></i>Senior Odd</h2><span class="hint">starts at rows 1, 7, 13…</span></div><div id="oddOutput" class="empty">Paste numbers and calculate to see Odd groups.</div></section>
+      <section class="panel table-panel"><div class="panel-head"><h2><i class="dot" style="background:#fbbf24"></i>Senior Even</h2><span class="hint">starts at rows 4, 10, 16…</span></div><div id="evenOutput" class="empty">Paste numbers and calculate to see Even groups.</div></section>
+    </section>
+    <div class="footer">Formula: selected digits are added, then the unit digit is kept. A result is shown when at least two consecutive 3-gap groups continue with the same result.</div>
+  </main>
+<script>
+  const sample = ['227','388','309','352','392','246','324','852','865','356','646','978','696','898','145','252','895','706'];
+  const colors = ['#f87171','#4ade80','#60a5fa','#c084fc','#fbbf24','#fb7185','#2dd4bf'];
+  const input = document.getElementById('numbersInput');
+  const status = document.getElementById('status');
+  const oddOutput = document.getElementById('oddOutput');
+  const evenOutput = document.getElementById('evenOutput');
+  function parseNumbers(){
+    const raw = input.value.trim();
+    if(!raw) return [];
+    return raw.split(/[\s,;]+/).map(v=>v.trim()).filter(Boolean).map(v=>v.replace(/[^0-9]/g,'')).filter(v=>/^\d{3}$/.test(v));
+  }
+  function groupFor(rows, start, colorIndex){
+    if(start+2 >= rows.length) return null;
+    const a=rows[start], b=rows[start+1], c=rows[start+2];
+    const selected=[a[1],b[0],c[0]];
+    return {start, rows:[a,b,c], selected, sum:selected.reduce((x,y)=>x+Number(y),0)%10, color:colors[colorIndex%colors.length]};
+  }
+  function buildGroups(rows, parity){
+    const first = parity==='odd' ? 0 : 3;
+    const groups=[]; let color=0;
+    for(let start=first; start+2<rows.length; start+=6){ const g=groupFor(rows,start,color++); if(g) groups.push(g); }
+    return groups;
+  }
+  function render(groups, target, label){
+    if(!groups.length){ target.className='empty'; target.textContent='Not enough valid 3-digit rows for this table.'; return; }
+    const counts={}; groups.forEach(g=>counts[g.sum]=(counts[g.sum]||0)+1);
+    const matches=groups.filter(g=>counts[g.sum]>=2);
+    if(!matches.length){ target.className='empty'; target.textContent='No continuing match yet. Add more rows or check the pasted values.'; return; }
+    target.className='table-wrap';
+    target.innerHTML='<table class="result-table"><thead><tr><th>Rows</th><th>Source</th><th>3-gap arrow path</th><th>Result</th></tr></thead><tbody>'+matches.map(g=>g.rows.map((n,i)=>{
+      const selectedIndex=i===0?1:0;
+      return '<tr style="--group:'+g.color+'"><td class="row-no">Row '+(g.start+i+1)+'</td><td><div class="digits">'+n.split('').map((d,j)=>'<span class="digit '+(j===selectedIndex?'selected':'')+'">'+d+'</span>').join('')+'</div></td><td class="path">'+(i===0?g.selected[0]+'  →  ':i===1?g.selected[1]+'  ↓  ':' '+g.selected[2])+'</td><td>'+(i===1?'<span class="sum">'+g.sum+'</span><div class="group-label">'+label+' group · '+g.selected.join(' + ')+' = '+g.sum+'</div>':'')+'</td></tr>';
+    }).join('')).join('')+'</tbody></table><div class="legend">'+matches.map(g=>'<span style="border-color:'+g.color+';color:'+g.color+'">Rows '+(g.start+1)+'–'+(g.start+3)+' · '+g.sum+'</span>').join('')+'</div>';
+  }
+  function calculate(){
+    const rows=parseNumbers(); document.getElementById('countStat').textContent=rows.length;
+    if(!rows.length){ status.className='error'; status.textContent='Please paste at least one valid 3-digit number.'; oddOutput.className=evenOutput.className='empty'; oddOutput.textContent=evenOutput.textContent='Waiting for valid input.'; document.getElementById('oddStat').textContent='0'; document.getElementById('evenStat').textContent='0'; return; }
+    const odd=buildGroups(rows,'odd'), even=buildGroups(rows,'even');
+    const oddMatches=odd.filter(g=>odd.filter(x=>x.sum===g.sum).length>=2), evenMatches=even.filter(g=>even.filter(x=>x.sum===g.sum).length>=2);
+    document.getElementById('oddStat').textContent=oddMatches.length; document.getElementById('evenStat').textContent=evenMatches.length;
+    render(odd,oddOutput,'Odd'); render(even,evenOutput,'Even'); status.className='status'; status.textContent='Calculated '+rows.length+' valid rows · matches are highlighted below.';
+  }
+  document.getElementById('calculateBtn').addEventListener('click',calculate);
+  document.getElementById('sampleBtn').addEventListener('click',()=>{input.value=sample.join('\n'); calculate();});
+  input.addEventListener('paste',()=>setTimeout(calculate,50));
+</script>
+</body>
+</html>
